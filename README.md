@@ -23,6 +23,3 @@
 4. 検索結果に出やすくしたい場合は、Google Search Console にURLを登録して `sitemap.xml` を送信する
 
 ---
-
-©Happy Elements K.K  
-当ページの内容の転載・配布等は禁止しております。
