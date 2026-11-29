@@ -148,13 +148,13 @@ $("quit").addEventListener("click", () => {
 $("retry").addEventListener("click", reset);
 $("copy").addEventListener("click", async () => {
   const r = window.__result;
-  const text = `あんスタ性格診断\n私に最も近いキャラクター：${r.name}（${r.unit}）\n#あんスタ性格診断`;
+  const text = `あんスタ性格診断\n私に最も近いキャラクター：${r.name}（${r.unit}）\n#ENST性格診断`;
   try { await navigator.clipboard.writeText(text); $("copy").textContent = "コピーしました"; }
   catch(e){ const box = $("copyBox"); box.value = text; box.classList.remove("hidden"); box.focus(); box.select(); }
 });
 
 const SHARE_URL = location.href.split(/[?#]/)[0];
-function shareText(){ const r = window.__result; return `あんスタ性格診断\n私に最も近いキャラクター：${r.name}（${r.unit}）\n#あんスタ性格診断`; }
+function shareText(){ const r = window.__result; return `あんスタ性格診断\n私に最も近いキャラクター：${r.name}（${r.unit}）\n#ENST性格診断`; }
 $("shareX").addEventListener("click", () => {
   const u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText()) + "&url=" + encodeURIComponent(SHARE_URL);
   window.open(u, "_blank", "noopener");
