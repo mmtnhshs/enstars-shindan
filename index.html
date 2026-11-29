@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#eaf7fc">
+<meta name="description" content="20の質問から性格の傾向を分析し、あなたに近い「あんさんぶるスターズ！！」のキャラクターを探すファンメイドの診断です。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="あんスタ性格診断">
+<meta property="og:description" content="20の質問から、あなたに近いキャラクターを探します。">
+<meta name="twitter:card" content="summary">
+<meta name="robots" content="index, follow">
+<meta name="keywords" content="あんスタ,あんさんぶるスターズ,性格診断,キャラクター診断,MBTI,ファンメイド">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"あんスタ性格診断","description":"20の質問から性格の傾向を分析し、あなたに近いあんさんぶるスターズ！！のキャラクターを探すファンメイドの診断です。","inLanguage":"ja","applicationCategory":"EntertainmentApplication","operatingSystem":"Any","isAccessibleForFree":true}</script>
+<title>あんスタ性格診断｜あなたに近いあんスタのキャラクターは？</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+<div class="kicker">ENSEMBLE STARS!! · PERSONALITY DIAGNOSIS</div>
+<h1>あなたと似ている<br>キャラクターは？</h1>
+<p>20の質問から性格の傾向を分析。<br>61人のキャラクターの中から、あなたに近い人を探します。</p>
+<div class="pills"><span class="pill">61人から個別マッチング</span><span class="pill">約5分</span></div>
+</header>
+
+<section id="intro" class="panel center">
+<p class="sub">理想の自分ではなく、普段つい出てしまう自分に近いものを選んでください。回答はこのブラウザ内だけで処理され、外部へ送信されません。</p>
+<div class="start-actions"><button class="primary" id="start">診断をはじめる</button></div>
+<p class="disclaimer">※MBTIの考え方を参考にしたファン向けの娯楽診断です。正式なMBTI検査や公式キャラクター設定ではありません。</p>
+</section>
+
+<section id="quiz" class="panel hidden">
+<div class="progress-head"><span id="stepLabel">QUESTION 1 / 20</span><span id="percent">5%</span></div>
+<div class="track"><div id="progress" class="bar"></div></div>
+<h2 id="question" class="question"></h2>
+<div id="choices" class="choices"></div>
+<div class="nav"><button class="secondary" id="back">前の質問</button><button class="secondary" id="quit">最初に戻る</button></div>
+</section>
+
+<section id="result" class="panel hidden">
+<div class="center">
+<span class="tag">YOUR BEST MATCH</span>
+<h2 style="margin-top:15px">あなたに最も近いキャラクター</h2>
+<div id="resultName" class="result-name"></div>
+<div id="resultUnit" class="result-unit"></div>
+<p id="resultNote" class="sub"></p>
+</div>
+<h3>あなたの性格バランス</h3>
+<div id="scores" class="score-list"></div>
+<h3>あなたの性格の傾向</h3>
+<div id="flaws" class="flaws"></div>
+<h3>あなたに近いキャラクター TOP 5</h3>
+<div id="ranking"></div>
+<h3>あなたからいちばん遠いキャラクター</h3>
+<div id="worst" class="worst"></div>
+<h3>あなたと相性の良いキャラクター TOP 3</h3>
+<p class="sub" style="margin:0 0 6px">ものの見方と判断の基準が近く、外向性と進め方は反対寄りで補い合える人を選んでいます。近いキャラクターとは別の基準です。実際のキャラクター同士の人間関係とは別の、あなたとの診断上の相性です。ここに出たキャラクターは、あなたと仲良くなれそうな人たちです。</p>
+<div id="compat"></div>
+<p class="disclaimer">結果は、4つの傾向の近さをもとにした参考です。キャラクターの性格評価は公式プロフィールや作中描写、画像資料をもとにした独自の解釈であり、公式設定・公式MBTIではありません。</p>
+<div class="actions"><button class="primary" id="retry">もう一度診断する</button><button class="secondary" id="copy">結果をコピー</button></div>
+<div class="actions" style="margin-top:10px"><button class="secondary" id="shareX">Xでシェア</button><button class="secondary" id="shareOther">LINEなどでシェア</button></div>
+<textarea id="copyBox" class="hidden" rows="4" readonly></textarea>
+</section>
+<footer class="footer">当ページは、Happy Elements株式会社「あんさんぶるスターズ！！」の非営利の二次創作（ファンメイドの診断）です。公式・公認のものではありません。<br>当ページの内容の転載・配布等は禁止しております。<br>©Happy Elements K.K<br><span lang="en">Unofficial fan-made personality diagnosis · Not affiliated with Happy Elements</span></footer>
+</div>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
