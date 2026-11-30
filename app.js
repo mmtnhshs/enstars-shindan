@@ -134,7 +134,7 @@ function finish(){
     row.append(no, mid); cp.appendChild(row);
   });
   $("worst").textContent = `${worst.name}（${worst.unit}）。考え方は大きく違いますが、一緒にいて刺激を受ける相手かもしれません。`;
-  window.__result = {name: best.name, unit: best.unit, type};
+  window.__result = {id: best.id, name: best.name, unit: best.unit, type, col: best.col, note: best.note, user: {...user}};
   show("result"); window.scrollTo(0, 0);
 }
 function reset(){ responses.fill(null); current = 0; $("copyBox").classList.add("hidden"); $("copy").textContent = "結果をコピー"; $("shareOther").textContent = "LINEなどでシェア"; show("intro"); }
@@ -153,16 +153,60 @@ $("copy").addEventListener("click", async () => {
   catch(e){ const box = $("copyBox"); box.value = text; box.classList.remove("hidden"); box.focus(); box.select(); }
 });
 
-const SHARE_URL = location.href.split(/[?#]/)[0];
+const SHARE_URL = "https://mmtnhshs.github.io/enstars-shindan/";
+function shareLink(){ return SHARE_URL + "c/" + window.__result.id + ".html"; }
 function shareText(){ const r = window.__result; return `あんスタ性格診断\n私に最も近いキャラクター：${r.name}（${r.unit}）\n#ENST性格診断`; }
 $("shareX").addEventListener("click", () => {
-  const u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText()) + "&url=" + encodeURIComponent(SHARE_URL);
+  const u = "https://twitter.com/intent/tweet?text=" + encodeURIComponent(shareText()) + "&url=" + encodeURIComponent(shareLink());
   window.open(u, "_blank", "noopener");
 });
 $("shareOther").addEventListener("click", async () => {
   const text = shareText();
-  if (navigator.share){ try { await navigator.share({text, url: SHARE_URL}); return; } catch(e){ if (e && e.name === "AbortError") return; } }
-  const full = text + "\n" + SHARE_URL;
+  if (navigator.share){ try { await navigator.share({text, url: shareLink()}); return; } catch(e){ if (e && e.name === "AbortError") return; } }
+  const full = text + "\n" + shareLink();
   try { await navigator.clipboard.writeText(full); $("shareOther").textContent = "コピーしました"; }
   catch(e){ const box = $("copyBox"); box.value = full; box.classList.remove("hidden"); box.focus(); box.select(); }
+});
+const IMG_FONT = '"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans CJK JP",sans-serif';
+function makeResultImage(){
+  const r = window.__result, W = 1200, H = 675;
+  const cv = document.createElement("canvas"); cv.width = W; cv.height = H;
+  const g = cv.getContext("2d");
+  const base = hex2rgb(r.col), white = [255,255,255], black = [0,0,0];
+  let dark = base, k = 0;
+  while (contrast(dark, white) < 4.5 && k < 20){ k++; dark = mix(base, black, k*.05); }
+  const grad = g.createLinearGradient(0, 0, W, H); grad.addColorStop(0, "#f5fbfd"); grad.addColorStop(1, "#fff9e9");
+  g.fillStyle = grad; g.fillRect(0, 0, W, H);
+  g.fillStyle = r.col; g.fillRect(0, 0, W, 16);
+  g.fillStyle = rgbCss(mix(base, white, .82)); g.beginPath(); g.arc(970, 250, 190, 0, Math.PI*2); g.fill();
+  g.fillStyle = r.col; g.beginPath(); g.arc(970, 250, 140, 0, Math.PI*2); g.fill();
+  g.fillStyle = contrast(base, white) >= 3 ? "#fff" : "#282828"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.font = "700 120px " + IMG_FONT; g.fillText(r.name.replace(/\s/g, "").charAt(0), 970, 255);
+  g.textAlign = "left"; g.textBaseline = "alphabetic";
+  g.fillStyle = "#6f8f9e"; g.font = "700 26px " + IMG_FONT; g.fillText("あんスタ性格診断", 60, 78);
+  g.fillStyle = "#426b80"; g.font = "700 34px " + IMG_FONT; g.fillText("あなたに最も近いキャラクター", 60, 150);
+  g.fillStyle = rgbCss(dark); g.font = "700 96px " + IMG_FONT; g.fillText(r.name, 60, 262);
+  g.font = "700 36px " + IMG_FONT; g.fillText(r.unit, 60, 322);
+  g.fillStyle = "#6f8f9e"; g.font = "400 26px " + IMG_FONT; g.fillText(r.note.length > 36 ? r.note.slice(0, 35) + "…" : r.note, 60, 384);
+  AXIS_ORDER.forEach((ax, i) => {
+    const v = r.user[ax], pct = Math.round(Math.max(v, 100 - v)), y = 438 + i * 44;
+    g.fillStyle = "#426b80"; g.font = "700 26px " + IMG_FONT; g.fillText(POLES[ax][v >= 50 ? 0 : 1], 60, y + 20);
+    g.fillStyle = "#edf4f5"; g.beginPath(); g.roundRect(160, y, 700, 22, 11); g.fill();
+    g.fillStyle = r.col; g.beginPath(); g.roundRect(160, y, 700 * pct / 100, 22, 11); g.fill();
+  });
+  g.fillStyle = rgbCss(dark); g.font = "700 30px " + IMG_FONT; g.textAlign = "right"; g.fillText("#ENST性格診断", W - 60, H - 40);
+  g.textAlign = "left"; g.fillStyle = "#8aa0ab"; g.font = "400 18px " + IMG_FONT; g.fillText("非公式のファンメイド診断 ©Happy Elements K.K", 60, H - 40);
+  return new Promise(res => cv.toBlob(res, "image/png"));
+}
+$("shareImg").addEventListener("click", async () => {
+  const btn = $("shareImg"), old = btn.textContent;
+  const blob = await makeResultImage();
+  const file = new File([blob], "enst-shindan.png", {type: "image/png"});
+  const text = shareText() + "\n" + shareLink();
+  if (navigator.canShare && navigator.canShare({files: [file]})){
+    try { await navigator.share({files: [file], text}); return; } catch(e){ if (e && e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "enst-shindan.png";
+  document.body.appendChild(a); a.click(); a.remove();
+  btn.textContent = "画像を保存しました"; setTimeout(() => { btn.textContent = old; }, 2500);
 });
