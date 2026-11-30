@@ -195,7 +195,7 @@ function makeResultImage(){
     g.fillStyle = r.col; g.beginPath(); g.roundRect(160, y, 700 * pct / 100, 22, 11); g.fill();
   });
   g.fillStyle = rgbCss(dark); g.font = "700 30px " + IMG_FONT; g.textAlign = "right"; g.fillText("#ENST性格診断", W - 60, H - 40);
-  g.textAlign = "left"; g.fillStyle = "#8aa0ab"; g.font = "400 18px " + IMG_FONT; g.fillText("非公式のファンメイド診断 ©Happy Elements K.K", 60, H - 40);
+  g.textAlign = "left"; g.fillStyle = "#8aa0ab"; g.font = "400 18px " + IMG_FONT; g.fillText("非公式のファンメイド診断", 60, H - 40);
   return new Promise(res => cv.toBlob(res, "image/png"));
 }
 $("shareImg").addEventListener("click", async () => {
