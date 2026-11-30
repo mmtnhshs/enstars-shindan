@@ -1,6 +1,6 @@
 # あんスタ性格診断
 
-「あんさんぶるスターズ！！」の非営利のファンメイド診断です（公式・公認ではありません）。
+「あんさんぶるスターズ！！」のキャラクターを題材にした、非営利のファンメイド診断です。
 
 ## 構成
 
@@ -28,10 +28,10 @@ GitHubのWeb画面からは一度に100ファイルまでしかアップロー�
 
 1. このフォルダの中身をリポジトリ直下に置く
 2. Settings → Pages で、公開するブランチの `/ (root)` を選ぶ
-3. 公開URL（`https://ユーザー名.github.io/リポジトリ名/`）が決まったら、`robots.txt` と `sitemap.xml` の `YOUR-NAME` / `YOUR-REPO` をそれに置き換える
-4. 検索結果に出やすくしたい場合は、Google Search Console にURLを登録して `sitemap.xml` を送信する
+3. 検索結果に出やすくしたい場合は、Google Search Console にURLを登録して `sitemap.xml` を送信する
 
 ---
 
-©Happy Elements K.K  
-当ページの内容の転載・配布等は禁止しております。
+「あんさんぶるスターズ！！」は Happy Elements株式会社の作品です。  
+このページは非営利のファンメイドで、公式・公認ではありません。  
+©Happy Elements K.K
